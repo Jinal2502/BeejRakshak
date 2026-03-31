@@ -95,7 +95,7 @@ export default function Dashboard({ session, onSignOut }) {
   }
 
   return (
-    <div className="min-h-screen flex bg-[#f8faf9]">
+    <div className="min-h-screen min-h-[100dvh] flex bg-[#f8faf9] overflow-x-hidden">
       {/* Mobile overlay */}
       {mobileSidebar && (
         <div
@@ -187,18 +187,18 @@ export default function Dashboard({ session, onSignOut }) {
       {/* Main */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top bar */}
-        <header className="sticky top-0 z-20 bg-white/80 backdrop-blur-xl border-b border-stone-200/60 px-4 md:px-6 py-3 flex items-center gap-4">
+        <header className="sticky top-0 z-20 bg-white/80 backdrop-blur-xl border-b border-stone-200/60 px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 flex items-center gap-2 sm:gap-4 flex-wrap min-w-0">
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileSidebar(true)}
-            className="md:hidden p-2 rounded-lg hover:bg-stone-100 text-stone-600"
+            className="md:hidden p-2 rounded-lg hover:bg-stone-100 text-stone-600 shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center"
           >
             <Icon d={ICONS.menu} className="w-5 h-5" />
           </button>
           {/* Desktop collapse */}
           <button
             onClick={() => setSidebarOpen((o) => !o)}
-            className="hidden md:flex p-2 rounded-lg hover:bg-stone-100 text-stone-500 transition-colors"
+            className="hidden md:flex p-2 rounded-lg hover:bg-stone-100 text-stone-500 transition-colors shrink-0"
           >
             <Icon
               d={sidebarOpen ? ICONS.chevronLeft : ICONS.menu}
@@ -206,18 +206,20 @@ export default function Dashboard({ session, onSignOut }) {
             />
           </button>
 
-          <div className="flex-1" />
+          <div className="flex-1 min-w-0" />
 
-          <GoogleTranslateWidget />
+          <div className="shrink-0 max-w-[calc(100vw-8rem)]">
+            <GoogleTranslateWidget />
+          </div>
 
           {/* Notification bell */}
-          <button className="relative p-2 rounded-lg hover:bg-stone-100 text-stone-500 transition-colors">
+          <button className="relative p-2 rounded-lg hover:bg-stone-100 text-stone-500 transition-colors shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center">
             <Icon d={ICONS.bell} className="w-5 h-5" />
             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full" />
           </button>
 
           {/* Profile */}
-          <div className="flex items-center gap-3 pl-3 border-l border-stone-200">
+          <div className="flex items-center gap-2 sm:gap-3 pl-2 sm:pl-3 border-l border-stone-200 shrink-0">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-[11px] font-bold text-white">
               {initials}
             </div>
@@ -233,7 +235,7 @@ export default function Dashboard({ session, onSignOut }) {
         </header>
 
         {/* Content */}
-        <main className="flex-1 p-4 md:p-6 overflow-auto">
+        <main className="flex-1 p-3 sm:p-4 md:p-6 overflow-auto min-w-0">
           {activeTab === "overview" && (
             <OverviewTab
               session={session}
@@ -632,12 +634,12 @@ function AdaptiveFarmCalendar({ profile, viewingMonth, viewingYear }) {
   return (
     <div
       ref={calRef}
-      className="rounded-2xl bg-white border border-stone-200/80 shadow-sm overflow-hidden"
+      className="rounded-2xl bg-white border border-stone-200/80 shadow-sm overflow-hidden min-w-0"
     >
       {/* ── Top bar ── */}
-      <div className="px-6 pt-5 pb-1 flex items-center justify-between">
-        <div>
-          <h3 className="text-xl font-extrabold text-stone-800 tracking-tight">
+      <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-1 flex items-center justify-between gap-2 flex-wrap">
+        <div className="min-w-0">
+          <h3 className="text-lg sm:text-xl font-extrabold text-stone-800 tracking-tight truncate">
             {monthName} {year}
           </h3>
           <p className="text-[11px] text-stone-400 mt-0.5">
@@ -649,7 +651,7 @@ function AdaptiveFarmCalendar({ profile, viewingMonth, viewingYear }) {
             )}
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0 flex-wrap justify-end">
           <span className="flex items-center gap-1.5 text-[10px] text-stone-400">
             <span className="w-[18px] h-[18px] rounded-full border-[1.5px] border-dashed border-red-400 inline-flex" />
             Risk
@@ -665,8 +667,10 @@ function AdaptiveFarmCalendar({ profile, viewingMonth, viewingYear }) {
         </div>
       </div>
 
-      {/* ── Weekday row ── */}
-      <div className="grid grid-cols-7 px-8 pt-5 pb-2">
+      {/* ── Weekday row + Day grid (scroll on small screens) ── */}
+      <div className="overflow-x-auto -mx-2 sm:mx-0">
+        <div className="min-w-[280px] px-4 sm:px-8">
+      <div className="grid grid-cols-7 pt-4 sm:pt-5 pb-2">
         {["S", "M", "T", "W", "T", "F", "S"].map((d, di) => (
           <div
             key={di}
@@ -677,9 +681,8 @@ function AdaptiveFarmCalendar({ profile, viewingMonth, viewingYear }) {
         ))}
       </div>
 
-      {/* ── Day grid ── */}
-      <div className="px-8 pb-6">
-        <div className="grid grid-cols-7 gap-y-[18px]">
+      <div className="pb-6">
+        <div className="grid grid-cols-7 gap-y-3 sm:gap-y-[18px]">
           {Array.from({ length: firstDay }).map((_, i) => (
             <div key={`e${i}`} />
           ))}
@@ -720,7 +723,7 @@ function AdaptiveFarmCalendar({ profile, viewingMonth, viewingYear }) {
                 <div
                   onClick={() => handleDayClick(dateStr)}
                   className={`
-                    w-[38px] h-[38px] rounded-full flex items-center justify-center text-[13px] transition-all
+                    w-8 h-8 sm:w-[38px] sm:h-[38px] rounded-full flex items-center justify-center text-xs sm:text-[13px] transition-all
                     ${
                       isToday
                         ? "bg-stone-800 text-white font-bold cursor-pointer shadow-lg shadow-stone-800/20"
@@ -743,18 +746,20 @@ function AdaptiveFarmCalendar({ profile, viewingMonth, viewingYear }) {
           })}
         </div>
       </div>
+        </div>
+      </div>
 
       {/* ── Detail panel ── */}
       {sel && selectedDate && (
         <div ref={detailRef}>
           {/* Divider */}
-          <div className="mx-6 border-t border-stone-100" />
+          <div className="mx-4 sm:mx-6 border-t border-stone-100" />
 
           {/* Date header */}
-          <div className="px-6 pt-5 pb-4 flex items-center justify-between">
-            <div>
+          <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-4 flex items-center justify-between gap-2 flex-wrap">
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h4 className="text-[22px] font-extrabold text-stone-800 tracking-tight leading-none">
+                <h4 className="text-lg sm:text-[22px] font-extrabold text-stone-800 tracking-tight leading-none">
                   {new Date(selectedDate + "T00:00:00").toLocaleDateString(
                     "en-US",
                     { day: "numeric", month: "short" },

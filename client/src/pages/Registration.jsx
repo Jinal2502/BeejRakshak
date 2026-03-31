@@ -189,7 +189,7 @@ export default function Registration({ session, onComplete, onSignOut }) {
   }
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-[#fafaf8]">
+    <div className="min-h-screen min-h-[100dvh] relative overflow-x-hidden bg-[#fafaf8]">
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-0 right-0 h-80 bg-gradient-to-b from-emerald-50 to-transparent" />
@@ -200,17 +200,17 @@ export default function Registration({ session, onComplete, onSignOut }) {
       <div className="relative z-10">
         {/* Top bar */}
         <header className="sticky top-0 z-20 bg-white/80 backdrop-blur-xl border-b border-stone-200/60">
-          <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <img src="/tea.png" alt="BeejRakshak" className="w-8 h-8 rounded-lg object-cover shadow-sm" />
-              <span className="font-bold text-stone-800 text-sm">BeejRakshak</span>
+          <div className="max-w-2xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 min-w-0">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
+              <img src="/tea.png" alt="BeejRakshak" className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg object-cover shadow-sm shrink-0" />
+              <span className="font-bold text-stone-800 text-xs sm:text-sm truncate">BeejRakshak</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <GoogleTranslateWidget />
               <button
                 type="button"
                 onClick={onSignOut}
-                className="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs font-medium transition-colors"
+                className="px-2.5 py-1.5 sm:px-3 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 text-xs font-medium transition-colors whitespace-nowrap min-h-[36px]"
               >
                 Sign out
               </button>
@@ -227,19 +227,19 @@ export default function Registration({ session, onComplete, onSignOut }) {
         </header>
 
         {/* Step indicators */}
-        <div className="max-w-2xl mx-auto px-4 pt-6 pb-2">
-          <div className="flex items-center justify-between">
+        <div className="max-w-2xl mx-auto px-3 sm:px-4 pt-4 sm:pt-6 pb-2 overflow-x-auto">
+          <div className="flex items-center justify-between min-w-[280px] sm:min-w-0 gap-0.5">
             {STEPS.map((step, i) => (
               <button
                 key={step.id}
                 onClick={() => goStep(i)}
-                className={`flex flex-col items-center gap-1.5 transition-all duration-300 ${
+                className={`flex flex-col items-center gap-1 sm:gap-1.5 transition-all duration-300 flex-1 min-w-0 max-w-[72px] sm:max-w-none ${
                   i === currentStep
                     ? 'scale-105'
                     : 'opacity-50 hover:opacity-80'
                 }`}
               >
-                <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 ${
+                <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center transition-all duration-300 shrink-0 ${
                   i === currentStep
                     ? 'bg-gradient-to-br from-emerald-500 to-teal-600 shadow-lg shadow-emerald-500/30 text-white'
                     : i < currentStep
@@ -250,7 +250,7 @@ export default function Registration({ session, onComplete, onSignOut }) {
                     <path strokeLinecap="round" strokeLinejoin="round" d={step.icon} />
                   </svg>
                 </div>
-                <span className={`text-[10px] font-semibold tracking-wide ${
+                <span className={`text-[9px] sm:text-[10px] font-semibold tracking-wide truncate w-full text-center ${
                   i === currentStep ? 'text-emerald-700' : 'text-stone-400'
                 }`}>{step.label}</span>
               </button>
@@ -259,7 +259,7 @@ export default function Registration({ session, onComplete, onSignOut }) {
         </div>
 
         {/* Form */}
-        <div className="max-w-2xl mx-auto px-4 py-4 pb-24">
+        <div className="max-w-2xl mx-auto px-3 sm:px-4 py-4 pb-24 min-w-0">
           <form onSubmit={handleSubmit}>
             {submitError && (
               <div className="mb-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium animate-scale-in flex items-center gap-2" role="alert">
@@ -273,12 +273,12 @@ export default function Registration({ session, onComplete, onSignOut }) {
             {/* Step 0: Identity */}
             {currentStep === 0 && (
               <div className="space-y-4 animate-slide-up">
-                <div className="mb-6">
-                  <h2 className="text-2xl font-bold text-stone-800">Basic identity</h2>
-                  <p className="text-stone-500 text-sm mt-1">Let's start with who you are</p>
+                <div className="mb-4 sm:mb-6">
+                  <h2 className="text-xl sm:text-2xl font-bold text-stone-800">Basic identity</h2>
+                  <p className="text-stone-500 text-xs sm:text-sm mt-1">Let's start with who you are</p>
                 </div>
 
-                <div className="rounded-2xl bg-white border border-stone-200/80 shadow-sm p-5 space-y-5">
+                <div className="rounded-xl sm:rounded-2xl bg-white border border-stone-200/80 shadow-sm p-4 sm:p-5 space-y-4 sm:space-y-5">
                   <div>
                     <Label>Farmer name</Label>
                     <input
@@ -319,7 +319,7 @@ export default function Registration({ session, onComplete, onSignOut }) {
                   </div>
                   <div>
                     <Label required>Preferred language</Label>
-                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
                       {LANGUAGES.map((o) => (
                         <button
                           key={o.value}
@@ -351,12 +351,12 @@ export default function Registration({ session, onComplete, onSignOut }) {
             {/* Step 1: Location */}
             {currentStep === 1 && (
               <div className="space-y-4 animate-slide-up">
-                <div className="mb-6">
-                  <h2 className="text-2xl font-bold text-stone-800">Your location</h2>
-                  <p className="text-stone-500 text-sm mt-1">Powers weather alerts, mandi prices, and satellite monitoring</p>
+                <div className="mb-4 sm:mb-6">
+                  <h2 className="text-xl sm:text-2xl font-bold text-stone-800">Your location</h2>
+                  <p className="text-stone-500 text-xs sm:text-sm mt-1">Powers weather alerts, mandi prices, and satellite monitoring</p>
                 </div>
 
-                <div className="rounded-2xl bg-white border border-stone-200/80 shadow-sm p-5 space-y-5">
+                <div className="rounded-xl sm:rounded-2xl bg-white border border-stone-200/80 shadow-sm p-4 sm:p-5 space-y-4 sm:space-y-5">
                   {/* GPS button */}
                   <button
                     type="button"
@@ -415,11 +415,11 @@ export default function Registration({ session, onComplete, onSignOut }) {
                   </div>
                 </div>
 
-                <div className="flex gap-3">
-                  <button type="button" onClick={() => goStep(0)} className="flex-1 py-4 rounded-xl border-2 border-stone-200 text-stone-600 font-bold hover:bg-stone-50 transition-all">
+                <div className="flex gap-2 sm:gap-3">
+                  <button type="button" onClick={() => goStep(0)} className="flex-1 py-3.5 sm:py-4 rounded-xl border-2 border-stone-200 text-stone-600 font-bold hover:bg-stone-50 transition-all text-sm sm:text-base min-h-[44px]">
                     Back
                   </button>
-                  <button type="button" onClick={() => goStep(2)} className="flex-[2] py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold shadow-lg shadow-emerald-500/25 transition-all">
+                  <button type="button" onClick={() => goStep(2)} className="flex-[2] py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold shadow-lg shadow-emerald-500/25 transition-all text-sm sm:text-base min-h-[44px]">
                     Continue to Farm
                   </button>
                 </div>
@@ -429,12 +429,12 @@ export default function Registration({ session, onComplete, onSignOut }) {
             {/* Step 2: Farm */}
             {currentStep === 2 && (
               <div className="space-y-4 animate-slide-up">
-                <div className="mb-6">
-                  <h2 className="text-2xl font-bold text-stone-800">Farm details</h2>
-                  <p className="text-stone-500 text-sm mt-1">Help us understand your farm</p>
+                <div className="mb-4 sm:mb-6">
+                  <h2 className="text-xl sm:text-2xl font-bold text-stone-800">Farm details</h2>
+                  <p className="text-stone-500 text-xs sm:text-sm mt-1">Help us understand your farm</p>
                 </div>
 
-                <div className="rounded-2xl bg-white border border-stone-200/80 shadow-sm p-5 space-y-5">
+                <div className="rounded-xl sm:rounded-2xl bg-white border border-stone-200/80 shadow-sm p-4 sm:p-5 space-y-4 sm:space-y-5">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <Label>Land area</Label>
@@ -462,7 +462,7 @@ export default function Registration({ session, onComplete, onSignOut }) {
                   </div>
                   <div>
                     <Label required>Primary crop</Label>
-                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
                       {CROPS.map((c) => (
                         <button
                           key={c.value}
@@ -500,11 +500,11 @@ export default function Registration({ session, onComplete, onSignOut }) {
                   </div>
                 </div>
 
-                <div className="flex gap-3">
-                  <button type="button" onClick={() => goStep(1)} className="flex-1 py-4 rounded-xl border-2 border-stone-200 text-stone-600 font-bold hover:bg-stone-50 transition-all">
+                <div className="flex gap-2 sm:gap-3">
+                  <button type="button" onClick={() => goStep(1)} className="flex-1 py-3.5 sm:py-4 rounded-xl border-2 border-stone-200 text-stone-600 font-bold hover:bg-stone-50 transition-all text-sm sm:text-base min-h-[44px]">
                     Back
                   </button>
-                  <button type="button" onClick={() => goStep(3)} className="flex-[2] py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold shadow-lg shadow-emerald-500/25 transition-all">
+                  <button type="button" onClick={() => goStep(3)} className="flex-[2] py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold shadow-lg shadow-emerald-500/25 transition-all text-sm sm:text-base min-h-[44px]">
                     Continue to Satellite
                   </button>
                 </div>
@@ -514,9 +514,9 @@ export default function Registration({ session, onComplete, onSignOut }) {
             {/* Step 3: Satellite */}
             {currentStep === 3 && (
               <div className="space-y-4 animate-slide-up">
-                <div className="mb-6">
-                  <h2 className="text-2xl font-bold text-stone-800">SAR Satellite Monitoring</h2>
-                  <p className="text-stone-500 text-sm mt-1">Our core technology — powered by government SAR satellites</p>
+                <div className="mb-4 sm:mb-6">
+                  <h2 className="text-xl sm:text-2xl font-bold text-stone-800">SAR Satellite Monitoring</h2>
+                  <p className="text-stone-500 text-xs sm:text-sm mt-1">Our core technology — powered by government SAR satellites</p>
                 </div>
 
                 <div className="rounded-2xl overflow-hidden border-2 border-teal-300 shadow-lg">
@@ -573,11 +573,11 @@ export default function Registration({ session, onComplete, onSignOut }) {
                   </div>
                 </div>
 
-                <div className="flex gap-3">
-                  <button type="button" onClick={() => goStep(2)} className="flex-1 py-4 rounded-xl border-2 border-stone-200 text-stone-600 font-bold hover:bg-stone-50 transition-all">
+                <div className="flex gap-2 sm:gap-3">
+                  <button type="button" onClick={() => goStep(2)} className="flex-1 py-3.5 sm:py-4 rounded-xl border-2 border-stone-200 text-stone-600 font-bold hover:bg-stone-50 transition-all text-sm sm:text-base min-h-[44px]">
                     Back
                   </button>
-                  <button type="button" onClick={() => goStep(4)} className="flex-[2] py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold shadow-lg shadow-emerald-500/25 transition-all">
+                  <button type="button" onClick={() => goStep(4)} className="flex-[2] py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold shadow-lg shadow-emerald-500/25 transition-all text-sm sm:text-base min-h-[44px]">
                     Continue to Market
                   </button>
                 </div>
@@ -587,9 +587,9 @@ export default function Registration({ session, onComplete, onSignOut }) {
             {/* Step 4: Market */}
             {currentStep === 4 && (
               <div className="space-y-4 animate-slide-up">
-                <div className="mb-6">
-                  <h2 className="text-2xl font-bold text-stone-800">Market preference</h2>
-                  <p className="text-stone-500 text-sm mt-1">Where do you sell your produce?</p>
+                <div className="mb-4 sm:mb-6">
+                  <h2 className="text-xl sm:text-2xl font-bold text-stone-800">Market preference</h2>
+                  <p className="text-stone-500 text-xs sm:text-sm mt-1">Where do you sell your produce?</p>
                 </div>
 
                 <div className="space-y-3">
@@ -635,14 +635,14 @@ export default function Registration({ session, onComplete, onSignOut }) {
                   </div>
                 </div>
 
-                <div className="flex gap-3">
-                  <button type="button" onClick={() => goStep(3)} className="flex-1 py-4 rounded-xl border-2 border-stone-200 text-stone-600 font-bold hover:bg-stone-50 transition-all">
+                <div className="flex gap-2 sm:gap-3">
+                  <button type="button" onClick={() => goStep(3)} className="flex-1 py-3.5 sm:py-4 rounded-xl border-2 border-stone-200 text-stone-600 font-bold hover:bg-stone-50 transition-all text-sm sm:text-base min-h-[44px]">
                     Back
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex-[2] py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-base shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 disabled:opacity-50 transition-all duration-300 relative overflow-hidden group"
+                    className="flex-[2] py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 disabled:opacity-50 transition-all duration-300 relative overflow-hidden group min-h-[44px]"
                   >
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700 pointer-events-none" />
                     {submitting ? (

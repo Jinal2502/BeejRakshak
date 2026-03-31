@@ -59,17 +59,17 @@ export default function Login({ onLogin }) {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden bg-[#0a1a12]">
-      <div className="absolute top-4 right-4 z-20">
+    <div className="min-h-screen min-h-[100dvh] flex items-center justify-center p-3 sm:p-4 relative overflow-x-hidden bg-[#0a1a12] safe-area-inset">
+      <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 max-w-[calc(100vw-1.5rem)]">
         <GoogleTranslateWidget />
       </div>
       {/* Animated gradient background */}
       <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-[#0a1a12] to-teal-950 pointer-events-none" />
 
-      {/* Animated blobs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-emerald-600/20 rounded-full blur-[100px] animate-blob pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-teal-500/15 rounded-full blur-[100px] animate-blob-slow pointer-events-none" />
-      <div className="absolute top-[40%] right-[20%] w-[300px] h-[300px] bg-amber-500/10 rounded-full blur-[80px] animate-blob-slower pointer-events-none" />
+      {/* Animated blobs — smaller on mobile to avoid overflow */}
+      <div className="absolute top-[-10%] left-[-10%] w-[280px] h-[280px] sm:w-[500px] sm:h-[500px] bg-emerald-600/20 rounded-full blur-[60px] sm:blur-[100px] animate-blob pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[280px] h-[280px] sm:w-[500px] sm:h-[500px] bg-teal-500/15 rounded-full blur-[60px] sm:blur-[100px] animate-blob-slow pointer-events-none" />
+      <div className="absolute top-[40%] right-[20%] w-[180px] h-[180px] sm:w-[300px] sm:h-[300px] bg-amber-500/10 rounded-full blur-[50px] sm:blur-[80px] animate-blob-slower pointer-events-none" />
 
       {/* Grid pattern overlay */}
       <div
@@ -87,16 +87,16 @@ export default function Login({ onLogin }) {
       <div className="absolute bottom-[20%] left-[30%] w-2.5 h-2.5 bg-emerald-300/20 rounded-full animate-float pointer-events-none" />
       <div className="absolute top-[70%] right-[25%] w-1.5 h-1.5 bg-emerald-400/30 rounded-full animate-float-slow pointer-events-none" />
 
-      <div className="w-full max-w-[420px] relative z-10 animate-slide-up">
+      <div className="w-full max-w-[420px] min-w-0 px-1 sm:px-0 relative z-10 animate-slide-up">
         {/* Logo + Brand */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl overflow-hidden shadow-glow-emerald mb-5 animate-float-slow bg-white/5">
+        <div className="text-center mb-6 sm:mb-8">
+          <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden shadow-glow-emerald mb-4 sm:mb-5 animate-float-slow bg-white/5">
             <img src="/tea.png" alt="BeejRakshak" className="w-full h-full object-contain p-1" />
           </div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight text-shadow">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight text-shadow">
             BeejRakshak
           </h1>
-          <p className="mt-2 text-emerald-300/70 text-sm font-medium tracking-wide">
+          <p className="mt-1.5 sm:mt-2 text-emerald-300/70 text-xs sm:text-sm font-medium tracking-wide px-2">
             Seed Protection Intelligence Platform
           </p>
         </div>
@@ -129,7 +129,7 @@ export default function Login({ onLogin }) {
             </button>
           </div>
 
-          <div className="p-6 sm:p-8">
+          <div className="p-4 sm:p-6 md:p-8">
             {error && (
               <div className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-sm font-medium animate-scale-in" role="alert">
                 <div className="flex items-center gap-2">
@@ -189,11 +189,11 @@ export default function Login({ onLogin }) {
               </div>
 
               {/* Submit button */}
-              <button
-                type="submit"
-                disabled={loading}
-                className="group w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-base shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-50 transition-all duration-300 relative overflow-hidden"
-              >
+            <button
+              type="submit"
+              disabled={loading}
+              className="group w-full py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-50 transition-all duration-300 relative overflow-hidden min-h-[44px]"
+            >
                 {/* Shimmer overlay */}
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700 pointer-events-none" />
                 {loading ? (
